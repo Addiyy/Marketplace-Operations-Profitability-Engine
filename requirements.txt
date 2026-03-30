@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+pydantic
+pandas
+numpy
+lightgbm
+optuna
+mlflow
+joblib
+scikit-learn
+matplotlib
+seaborn
+shap
+PyYAML

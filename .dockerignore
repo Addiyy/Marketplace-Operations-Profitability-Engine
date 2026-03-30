@@ -1,0 +1,16 @@
+.git
+.gitignore
+__pycache__/
+venv/
+.venv/
+data/
+mlruns/
+mlflow.db
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.pdf
+ Research.txt
+eda/
+experiments/
+.pdf

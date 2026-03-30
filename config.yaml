@@ -1,0 +1,48 @@
+# PlexeAI Configuration File
+
+paths:
+  processed_profit_data: "data/processed_profit.csv"
+  processed_delivery_data: "data/processed_delivery.csv"
+  profit_model_path: "models/profit_model.pkl"
+  delivery_model_path: "models/delivery_model.pkl"
+
+training:
+  test_size: 0.2
+  random_state: 42
+  optuna_trials: 10
+  num_boost_round_tuning: 500
+  num_boost_round_final: 2000
+  
+  profit_tuning:
+    num_leaves_range: [20, 150]
+    learning_rate_range: [0.01, 0.1]
+  
+  delivery_tuning:
+    num_leaves_range: [20, 255]
+    learning_rate_range: [0.01, 0.1]
+
+transformation:
+  profit_outlier_threshold: 1.0
+  delivery_max_days: 60
+  categorical_features: ["customer_state", "seller_state", "product_category_name_english"]
+
+inference:
+  # Delivery window configuration
+  # Multiplier approach (from predict.py)
+  delivery_window_lower_multiplier: 0.8
+  delivery_window_upper_multiplier: 1.2
+  # Offset approach (from api/app.py)
+  delivery_window_lower_offset: 3
+  delivery_window_upper_offset: 4
+  
+  # Business Logic Thresholds
+  risk_thresholds:
+    extreme: 0.35
+    high: 0.20
+    moderate: 0.10
+    
+  delay_risk_thresholds:
+    high: 10
+    moderate: 7
+    
+  shap_top_n: 3
